@@ -1,0 +1,19 @@
+{
+  "framework": null,
+  "outputDirectory": "public",
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/api/evite"
+    },
+    {
+      "source": "/organizer",
+      "destination": "/api/evite?organizer=1"
+    }
+  ],
+  "functions": {
+    "api/evite.js": {
+      "includeFiles": "lib/invite.jpg"
+    }
+  }
+}
