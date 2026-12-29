@@ -57,3 +57,4 @@ footer a{color:var(--muted);text-underline-offset:3px}
  .details{grid-template-columns:1fr 1fr;padding:1.5rem 2.3rem}
  .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+.guest-actions{justify-content:center}

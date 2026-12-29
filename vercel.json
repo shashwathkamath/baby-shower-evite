@@ -7,6 +7,14 @@
       "destination": "/api/evite"
     },
     {
+      "source": "/special",
+      "destination": "/api/evite?special=1"
+    },
+    {
+      "source": "/organizer/access",
+      "destination": "/api/evite?organizer=1&access=1"
+    },
+    {
       "source": "/organizer",
       "destination": "/api/evite?organizer=1"
     }

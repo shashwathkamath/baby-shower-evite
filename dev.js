@@ -10,13 +10,13 @@ if (!process.env.ADMIN_PASSWORD) {
 }
 const { default: handler } = await import('./api/evite.js');
 const port = Number(process.env.PORT || 3000);
-const assets = { '/bunny.jpg': 'image/jpeg', '/style.css': 'text/css' };
+const assets = { '/bunny.jpg': 'image/jpeg', '/style.css': 'text/css', '/organizer-link.js': 'text/javascript' };
 createServer(async (req, res) => {
   const path = req.url.split('?')[0];
   if (Object.hasOwn(assets, path)) {
     res.setHeader('Content-Type', assets[path]);
     res.end(await readFile('public' + path));
-  } else if (path === '/' || path === '/organizer' || path === '/api/evite') {
+  } else if (path === '/' || path === '/special' || path === '/organizer' || path === '/organizer/access' || path === '/api/evite') {
     await handler(req, res);
   } else {
     res.writeHead(404).end();
