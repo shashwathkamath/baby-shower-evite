@@ -59,3 +59,12 @@ footer a{color:var(--muted);text-underline-offset:3px}
  .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 .guest-actions{justify-content:center}
+
+.invitation-art{position:relative;margin:0;container-type:inline-size}
+.invitation-art img{display:block;width:100%;height:auto}
+.card-copy{position:absolute;inset:34.8% 3.2% 9.2% 52%;background:#fdfdfd;color:#13264b;
+ display:flex;flex-direction:column;justify-content:center;gap:1.65cqw;padding:1.3cqw 1.4cqw;
+ font:italic 2.7cqw/1.2 Georgia,serif;text-align:center;overflow-wrap:anywhere;overflow:auto}
+.card-copy p{margin:0}
+.card-copy .card-names{color:#961d2b;font:normal 5.1cqw/1.06 Georgia,serif}
+.card-copy .card-venue{border-top:1px solid #961d2b;padding-top:1.4cqw;color:#8b2625;font-size:2.4cqw}
