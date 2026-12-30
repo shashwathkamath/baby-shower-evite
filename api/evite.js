@@ -1,7 +1,7 @@
 import { createHash, createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { read, responses, save } from '../lib/store.js';
-import { closed, dashboard, draft, eventDateValue, invite, invitationFields, login, magicEntry, page, privateLink } from '../lib/views.js';
+import { closed, dashboard, draft, invite, invitationFields, login, magicEntry, page, privateLink } from '../lib/views.js';
 
 const password = process.env.ADMIN_PASSWORD;
 const secure = process.env.VERCEL ? '; Secure' : '';
@@ -182,10 +182,6 @@ async function organizer(req, res, url, form) {
     if (!updated[field] || updated[field].length > 180) {
       return html(res, 422, dashboard(event, await responses(), 'Complete all event details before saving.', !!passwordSession));
     }
-  }
-  updated.date = eventDateValue(updated.date);
-  if (!updated.date) {
-    return html(res, 422, dashboard(event, await responses(), 'Enter a valid event date.', !!passwordSession));
   }
   updated.registry = registryUrl((form.get('registry') || '').trim());
   updated.cutoff = passwordSession ? cutoffTime(form.get('cutoff') || '') :
