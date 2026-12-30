@@ -1,7 +1,7 @@
 import { createHash, createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { read, responses, save } from '../lib/store.js';
-import { closed, dashboard, draft, invite, login, magicEntry, page, privateLink } from '../lib/views.js';
+import { closed, dashboard, draft, invite, invitationFields, login, magicEntry, page, privateLink } from '../lib/views.js';
 
 const password = process.env.ADMIN_PASSWORD;
 const secure = process.env.VERCEL ? '; Secure' : '';
@@ -176,8 +176,9 @@ async function organizer(req, res, url, form) {
   }
   if (action !== 'settings') return res.writeHead(400).end();
   const updated = {};
-  for (const field of ['names', 'date', 'time', 'venue', 'address']) {
-    updated[field] = (form.get(field) || '').trim();
+  for (const field of Object.keys(invitationFields)) {
+    const previousCopy = field === 'invitationHeading' || field === 'invitationMessage' ? event[field] : '';
+    updated[field] = (form.get(field) ?? previousCopy).trim();
     if (!updated[field] || updated[field].length > 180) {
       return html(res, 422, dashboard(event, await responses(), 'Complete all event details before saving.', !!passwordSession));
     }
